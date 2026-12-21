@@ -72,9 +72,9 @@ describe('eventForEnvelope', () => {
     // Bot messages are FORWARDED, carrying botId — core's loop filter is
     // deliberate (spec 043 decision 8), not the tool's.
     const bot = eventForEnvelope(IDENTITY, 'events_api', 'env5', {
-      event: { type: 'message', subtype: 'bot_message', channel: 'C0123', bot_id: 'B0BOT', username: 'Hadron', text: 'echo', ts: '1783.2' },
+      event: { type: 'message', subtype: 'bot_message', channel: 'C0123', bot_id: 'B0BOT', username: 'Amalit', text: 'echo', ts: '1783.2' },
     });
-    expect(bot).toMatchObject({ from: { botId: 'B0BOT', slackUserId: null, displayName: 'Hadron' } });
+    expect(bot).toMatchObject({ from: { botId: 'B0BOT', slackUserId: null, displayName: 'Amalit' } });
 
     // A root message's thread_ts equals its ts — normalized to null.
     const root = eventForEnvelope(IDENTITY, 'events_api', 'env6', {

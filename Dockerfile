@@ -1,13 +1,13 @@
-# hadrontool-slack — Slack tool (Socket Mode).
+# amatool-slack — Slack tool (Socket Mode).
 #
 # Built by Komodo from this repo's `main`, pushed to GHCR, deployed on the
-# `komodo_default` network. The service is INTERNAL-ONLY — hadron-server
+# `komodo_default` network. The service is INTERNAL-ONLY — amalit-server
 # reaches it by container name at http://hadrontool-slack:8080, and v1 uses
-# Socket Mode (outbound WebSocket), so like hadrontool-telegram there is NO
+# Socket Mode (outbound WebSocket), so like amatool-telegram there is NO
 # public route to expose (no Traefik router, no DNS).
 #
 # Secrets are injected at runtime by Doppler (`doppler run --`), matching the
-# other Hadron services — Komodo sets only DOPPLER_TOKEN.
+# other Amalit services — Komodo sets only DOPPLER_TOKEN.
 FROM node:22-slim
 
 WORKDIR /app

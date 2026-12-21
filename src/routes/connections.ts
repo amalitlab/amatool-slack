@@ -2,7 +2,7 @@
  * Connection lifecycle — internal plane (bearer-gated).
  *
  * Registration is the whole "OAuth" story for a Socket Mode install: the
- * org admin installed the Hadron Slack app into the workspace and holds the
+ * org admin installed the Amalit Slack app into the workspace and holds the
  * bot token (xoxb-…) + app-level token (xapp-…); core forwards
  * `{botToken, appToken}` here already-authorized. The tool validates both
  * live (auth.test for the bot token, apps.connections.open for the app
@@ -11,7 +11,7 @@
  * key, and returns the identity. Core stores only that identity — the
  * tokens never appear in any response or log.
  *
- * Idempotent registration (#4, tool half of hadron-server#4829): core may send
+ * Idempotent registration (#4, tool half of amalit-server#4829): core may send
  * an opaque `registrationKey` it derives from (App, credentials). A retry
  * after a lost response re-derives it and gets the registration it created
  * back (200, same body as the 201). Anyone else, including a legacy row with
@@ -196,7 +196,7 @@ export function connectionsRouter(db: Db, provider: SlackProvider): Router {
   });
 
   // Disconnect: soft-delete; the socket loop stops itself on its next reconcile. A REPEAT delete of a connection this tool held is a
-  // success (core's durable teardown retries until it hears one, hadron-server#4847, cor:int:030:03 clause 3); an id the tool
+  // success (core's durable teardown retries until it hears one, amalit-server#4847, cor:int:030:03 clause 3); an id the tool
   // NEVER held stays 404. The soft-delete is ONE guarded write (only where deletedAt is still null), so two concurrent first
   // deletes cannot overwrite each other's deletedAt; a count of 0 then looks the row up to tell already-deleted from never-held.
   // A future purge of old rows must keep a tombstone for the id, or a repeat delete after the purge would read as never-held.

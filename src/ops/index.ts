@@ -1,6 +1,6 @@
 /**
  * Provider-neutral operations — the spec 043 contract surface, following the
- * spec 002 shape. hadron-server's slackClient calls POST /ops/<name>;
+ * spec 002 shape. amalit-server's slackClient calls POST /ops/<name>;
  * nothing Slack-shaped leaks out of this layer. The normalized SlackMessage
  * shape is shared by the get-history op AND the event plane (the 042
  * one-type rule), so the pull and push surfaces cannot drift apart silently.

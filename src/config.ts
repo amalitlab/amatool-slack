@@ -1,7 +1,7 @@
 /**
  * Environment configuration, validated once at import time.
  *
- * Posture (mirrors hadrontool-telegram / -ms-exchange): fail LOUD at boot in
+ * Posture (mirrors amatool-telegram / -ms-exchange): fail LOUD at boot in
  * production for anything the service cannot safely run without; degrade
  * gracefully in development. There are no provider app credentials here —
  * Slack's credentials are the per-connection workspace tokens (bot xoxb- +
@@ -40,7 +40,7 @@ export const config = {
   /** 32-byte hex key for AES-256-GCM workspace-token encryption at rest. */
   tokenEncryptionKey: required('TOKEN_ENCRYPTION_KEY'),
 
-  /** hadron-server's internal event ingress; unset ⇒ events logged + dropped. */
+  /** amalit-server's internal event ingress; unset ⇒ events logged + dropped. */
   coreEventsUrl: env('CORE_EVENTS_URL'),
   coreEventsToken: env('CORE_EVENTS_TOKEN'),
 

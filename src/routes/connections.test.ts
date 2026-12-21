@@ -88,7 +88,7 @@ describe('POST /connections', () => {
   });
 });
 
-describe('POST /connections registrationKey (#4, tool half of hadron-server#4829)', () => {
+describe('POST /connections registrationKey (#4, tool half of amalit-server#4829)', () => {
   const KEY = 'k'.repeat(32);
   const OTHER = 'z'.repeat(32);
   const post = (app: ReturnType<typeof createApp>, body: Record<string, unknown>) =>
@@ -322,7 +322,7 @@ describe('GET/DELETE /connections/:id', () => {
   });
 });
 
-describe('a repeat DELETE answers success for a connection already deleted (#6, tool half of hadron-server#4847)', () => {
+describe('a repeat DELETE answers success for a connection already deleted (#6, tool half of amalit-server#4847)', () => {
   const connect = (app: ReturnType<typeof createApp>) => request(app).post('/connections').set(AUTH).send({ botToken: 'xoxb-live', appToken: 'xapp-live' });
 
   it('answers 200 {deleted:true} again and leaves deletedAt exactly as the first delete set it', async () => {
