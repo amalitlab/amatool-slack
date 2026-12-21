@@ -16,7 +16,7 @@
  * (re)connect — Socket Mode has no server-side queue, so core's get-history
  * backfill is the bridge's durability story.
  *
- * The worker is Amalit-blind like everything here: it normalizes envelopes
+ * The worker is Hadron-blind like everything here: it normalizes envelopes
  * and persists them for the forwarder; core owns bindings, users, and chat
  * nodes.
  */
