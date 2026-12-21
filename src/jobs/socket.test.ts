@@ -18,7 +18,7 @@ afterAll(() => db.$disconnect());
 describe('eventForEnvelope', () => {
   it('normalizes a slash command', () => {
     const event = eventForEnvelope(IDENTITY, 'slash_commands', 'env1', {
-      command: '/hadron',
+      command: '/amalit',
       text: 'find quarterly report',
       channel_id: 'C0123',
       user_id: 'U0HUMAN',
@@ -31,7 +31,7 @@ describe('eventForEnvelope', () => {
       connectionId: 'conn1',
       channelId: 'C0123',
       slackUserId: 'U0HUMAN',
-      command: '/hadron',
+      command: '/amalit',
       text: 'find quarterly report',
       envelopeId: 'env1',
     });
@@ -104,7 +104,7 @@ describe('handleEnvelope — the persist-ack contract', () => {
     };
 
     const outcome = await handleEnvelope(db, { id: connection.id, teamId: connection.teamId }, 'slash_commands', 'env1', {
-      command: '/hadron',
+      command: '/amalit',
       text: 'help',
       channel_id: 'C0123',
       user_id: 'U0HUMAN',
@@ -122,7 +122,7 @@ describe('handleEnvelope — the persist-ack contract', () => {
     const connection = await createConnection(db);
     const identity = { id: connection.id, teamId: connection.teamId };
     const body = {
-      command: '/hadron',
+      command: '/amalit',
       text: 'help',
       channel_id: 'C0123',
       user_id: 'U0HUMAN',
@@ -168,7 +168,7 @@ describe('drainInboxOnce', () => {
       teamId: 'T0001',
       channelId: 'C0123',
       slackUserId: 'U0HUMAN',
-      command: '/hadron',
+      command: '/amalit',
       text: envelopeId,
       responseUrl: 'https://hooks.slack.test/r/1',
       triggerId: '',
