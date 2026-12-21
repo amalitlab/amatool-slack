@@ -2,7 +2,7 @@
 #
 # Built by Komodo from this repo's `main`, pushed to GHCR, deployed on the
 # `komodo_default` network. The service is INTERNAL-ONLY — amalit-server
-# reaches it by container name at http://hadrontool-slack:8080, and v1 uses
+# reaches it by container name at http://amatool-slack:8080, and v1 uses
 # Socket Mode (outbound WebSocket), so like amatool-telegram there is NO
 # public route to expose (no Traefik router, no DNS).
 #
