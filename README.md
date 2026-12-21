@@ -58,7 +58,7 @@ key. Errors use the typed catalog (`connection_not_found`,
 `{ "error": "<code>", … }`.
 
 ```bash
-curl -sS -X POST http://hadrontool-slack:8080/ops/send-message \
+curl -sS -X POST http://amatool-slack:8080/ops/send-message \
   -H 'content-type: application/json' \
   -H "authorization: Bearer $SLACK_TOOL_TOKEN" \
   -d '{"connectionId":"…","channelId":"C0123","text":"inbox summary ready"}'
