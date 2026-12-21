@@ -7,7 +7,7 @@ operations surface over HTTP; `amalit-server` stays the front door
 (identity, authorization, bindings, command dispatch, the chat bridge) and
 calls this service with already-authorized requests.
 
-The tool is **Amalit-blind** (the standing capability-tool boundary, spec
+The tool is **Hadron-blind** (the standing capability-tool boundary, spec
 042 decision 6 / spec 043 decision 5): no core tables, no core API.
 Tool→core is the normalized events ingress only; core→tool is `/ops/*`
 only. When an op needs Amalit context, core passes it in the request.
