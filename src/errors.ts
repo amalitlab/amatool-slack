@@ -1,7 +1,7 @@
 /**
  * Typed error catalog — the spec 043 contract, following the spec 002 shape.
  *
- * Codes are the PUBLIC surface: hadron-server's slackClient passes them
+ * Codes are the PUBLIC surface: amalit-server's slackClient passes them
  * through to GraphQL `extensions.code` / MCP errors verbatim, so their
  * meanings must stay stable. New codes may be added; existing ones never
  * change meaning.

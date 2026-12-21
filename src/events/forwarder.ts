@@ -1,6 +1,6 @@
 /**
  * Event plane, tool → core (spec 043): normalized Slack events are POSTed
- * to hadron-server's internal ingress over HTTP now, designed so the
+ * to amalit-server's internal ingress over HTTP now, designed so the
  * transport can wrap behind a NATS subject later without touching callers.
  *
  * DELIVERY CONTRACT: the forwarder returns `true` only when the event is

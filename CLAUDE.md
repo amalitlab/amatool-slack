@@ -1,15 +1,15 @@
-# Agent dev guide — hadrontool-slack
+# Agent dev guide — amatool-slack
 
-Standalone Hadron capability tool for Slack (Socket Mode). Fourth
+Standalone Amalit capability tool for Slack (Socket Mode). Fourth
 application of the capability-tool pattern (pdf → ms-exchange → telegram →
-slack); when in doubt, mirror hadrontool-telegram — the two repos
+slack); when in doubt, mirror amatool-telegram — the two repos
 deliberately share structure, posture, and idioms.
 
 ## The three load-bearing invariants
 
 1. **Hadron-blind** (042 decision 6 / 043 decision 5): this tool never
    touches core's tables or API. Tool→core = the events forwarder only;
-   core→tool = `/ops/*` only. When an op needs Hadron context, core passes
+   core→tool = `/ops/*` only. When an op needs Amalit context, core passes
    it in the request — *invert, don't query*.
 2. **Persist → ack → forward** (src/jobs/socket.ts + inbox.ts): Slack never
    redelivers an acked envelope, so the normalized event is written to the
@@ -28,8 +28,8 @@ deliberately share structure, posture, and idioms.
 ## Commands
 
 ```bash
-npm run dev            # tsx watch (needs .env; createdb hadrontool_slack + npm run db:push once)
-npm test               # vitest vs hadrontool_slack_test (createdb + npm run db:test-setup once)
+npm run dev            # tsx watch (needs .env; createdb amatool_slack + npm run db:push once)
+npm test               # vitest vs amatool_slack_test (createdb + npm run db:test-setup once)
 npm run typecheck      # prisma generate + tsc --noEmit
 ```
 
@@ -39,7 +39,7 @@ network.
 
 ## Where things live
 
-- Spec/plan: `hadron-server/specs/043-slack-integration/plan.md`; decision
+- Spec/plan: `amalit-server/specs/043-slack-integration/plan.md`; decision
   node `hrn:node:hadronmemory.com:hadron-server:reference:hadrontool-slack`.
 - Error codes are a PUBLIC contract (core's slackClient passes them through
   verbatim) — add codes, never change meanings (src/errors.ts).

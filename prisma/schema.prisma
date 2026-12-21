@@ -1,9 +1,9 @@
-// hadrontool-slack — the tool's OWN small database.
+// amatool-slack — the tool's OWN small database.
 //
 // Boundary (spec 043, inheriting the 042 decision): this tool owns everything
 // provider-specific — encrypted workspace tokens, the persist-before-ack
 // event inbox, idempotency records. It is Hadron-blind: no core tables, no
-// core API. hadron-server keeps only the connection identity record and runs
+// core API. amalit-server keeps only the connection identity record and runs
 // authorization BEFORE it ever calls this service; the only tool→core
 // channel is the normalized events ingress.
 
@@ -26,8 +26,8 @@ enum InboxStatus {
   DEAD
 }
 
-/// One registered Slack workspace install of the Hadron app. The `id` is
-/// returned to hadron-server at creation time and is the `connectionId`
+/// One registered Slack workspace install of the Amalit app. The `id` is
+/// returned to amalit-server at creation time and is the `connectionId`
 /// every operation call carries.
 model Connection {
   id       String @id @default(cuid())
@@ -48,7 +48,7 @@ model Connection {
   /// AES-256-GCM-encrypted app-level token (xapp-…) — Socket Mode's
   /// connection credential.
   appTokenEnc String           @map("app_token_enc")
-  /// SHA-256 (hex) of the caller's opaque `registrationKey` (#4, hadron-server#4829),
+  /// SHA-256 (hex) of the caller's opaque `registrationKey` (#4, amalit-server#4829),
   /// NULL = a legacy or keyless registration. Only the digest is stored, so the key
   /// itself is never at rest; adoption compares digests in constant time.
   registrationKeyHash String? @map("registration_key_hash")
@@ -94,7 +94,7 @@ model IdempotencyRecord {
 /// The drainer delivers PENDING rows to CORE_EVENTS_URL in arrival order,
 /// deletes them on 2xx, and marks them DEAD after bounded retries (kept for
 /// inspection). This is the durable buffer Telegram's 24h getUpdates queue
-/// gave hadrontool-telegram for free.
+/// gave amatool-telegram for free.
 model EventInbox {
   id           String @id @default(cuid())
   /// Monotonic insertion sequence — the STABLE drain order. `createdAt`

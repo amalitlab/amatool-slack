@@ -1,20 +1,20 @@
-# hadrontool-slack
+# amatool-slack
 
-Slack tool for the Hadron platform — a standalone capability tool that
+Slack tool for the Amalit platform — a standalone capability tool that
 **owns the Slack provider relationship**: workspace tokens, message
 operations, and Socket Mode event intake. It exposes a **provider-neutral**
-operations surface over HTTP; `hadron-server` stays the front door
+operations surface over HTTP; `amalit-server` stays the front door
 (identity, authorization, bindings, command dispatch, the chat bridge) and
 calls this service with already-authorized requests.
 
 The tool is **Hadron-blind** (the standing capability-tool boundary, spec
 042 decision 6 / spec 043 decision 5): no core tables, no core API.
 Tool→core is the normalized events ingress only; core→tool is `/ops/*`
-only. When an op needs Hadron context, core passes it in the request.
+only. When an op needs Amalit context, core passes it in the request.
 
-Design + decision record: `hadron-server/specs/043-slack-integration/plan.md`
+Design + decision record: `amalit-server/specs/043-slack-integration/plan.md`
 and `hrn:node:hadronmemory.com:hadron-server:reference:hadrontool-slack`.
-Pattern precedent: hadrontool-telegram (spec 042) — fourth application of
+Pattern precedent: amatool-telegram (spec 042) — fourth application of
 the pattern (pdf → ms-exchange → telegram → slack).
 
 ## Surface
@@ -79,7 +79,7 @@ ack within ~3s and never redelivers an acked envelope, so the order is
 **persist → ack → forward**. The normalized event lands in the `EventInbox`
 table first, the envelope is acked, and a drainer delivers rows to core
 with bounded retries + dead-lettering — the durable buffer Telegram's 24h
-server-side queue gave hadrontool-telegram for free. Delivery is
+server-side queue gave amatool-telegram for free. Delivery is
 at-least-once; core consumers dedupe on `(connectionId, envelopeId)`.
 `CORE_EVENTS_URL` unset ⇒ events are logged + dropped without inbox
 writes — an unconfigured consumer is deliberate, not an outage.
@@ -91,9 +91,9 @@ writes — an unconfigured consumer is deliberate, not an outage.
   AES-256-GCM-encrypted at rest under this tool's own
   `TOKEN_ENCRYPTION_KEY` (never core's key) and appear in no response, log
   line, or event.
-- **No authorization logic here**: hadron-server authorizes every request
+- **No authorization logic here**: amalit-server authorizes every request
   *before* calling this tool — the tool never re-implements grants, and it
-  cannot reach Hadron data at all.
+  cannot reach Amalit data at all.
 
 ## The Slack app
 
@@ -107,11 +107,11 @@ register both tokens via `POST /connections`.
 ```bash
 npm install
 cp .env.example .env           # fill in what you need; see comments
-createdb hadrontool_slack && npm run db:push
+createdb amatool_slack && npm run db:push
 npm run dev                    # tsx watch on src/index.ts
 
 npm test                       # vitest — requires the test DB once:
-createdb hadrontool_slack_test && npm run db:test-setup
+createdb amatool_slack_test && npm run db:test-setup
 ```
 
 Tests run the real HTTP surface + real Postgres over a fake Slack provider

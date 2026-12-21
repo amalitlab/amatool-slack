@@ -10,7 +10,7 @@
  *   *    /connections…        connection plane   (bearer-gated, internal)
  *
  * No public route at all — spec 043 decision 2: v1 is Socket Mode, so like
- * hadrontool-telegram (and unlike hadrontool-ms-exchange) there is no
+ * amatool-telegram (and unlike amatool-ms-exchange) there is no
  * webhook ingress to expose.
  */
 import express, { type Express, type NextFunction, type Request, type Response } from 'express';
@@ -47,7 +47,7 @@ export function createApp(db: Db, provider: SlackProvider): Express {
 
   app.get('/info', requireToolToken, (_req, res) => {
     res.json({
-      name: 'hadrontool-slack',
+      name: 'amatool-slack',
       version: VERSION,
       provider: 'slack',
       // The bridge capability marker (spec 043 decision 9): core refuses to

@@ -6,7 +6,7 @@
  * the 3-second ack deadline rules out forward-before-ack. So the socket
  * worker writes the normalized event HERE first, acks, and this drainer
  * delivers rows to core with bounded retries — the durable buffer that
- * Telegram's 24h getUpdates queue gave hadrontool-telegram for free.
+ * Telegram's 24h getUpdates queue gave amatool-telegram for free.
  * Delivered rows are deleted; rows that exhaust their retries are marked
  * DEAD and kept for inspection (one poison event can't wedge the stream).
  *

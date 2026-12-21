@@ -13,7 +13,7 @@ import { slackProvider } from './providers/webapi/client.js';
 const app = createApp(db, slackProvider);
 
 app.listen(config.port, () => {
-  logInfo(`hadrontool-slack listening on :${config.port}`);
+  logInfo(`amatool-slack listening on :${config.port}`);
   if (!config.coreEventsUrl) {
     logInfo('CORE_EVENTS_URL not set — inbound Slack events will be logged and dropped');
   }

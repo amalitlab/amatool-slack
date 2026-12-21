@@ -1,7 +1,7 @@
 {
-  "name": "@hadron/hadrontool-slack",
+  "name": "@amalit/amatool-slack",
   "version": "0.1.0",
-  "description": "Hadron Slack tool — owns the Slack provider relationship: workspace tokens, message operations, and Socket Mode event intake, behind a provider-neutral HTTP surface.",
+  "description": "Amalit Slack tool — owns the Slack provider relationship: workspace tokens, message operations, and Socket Mode event intake, behind a provider-neutral HTTP surface.",
   "type": "module",
   "main": "dist/index.js",
   "engines": {
@@ -17,7 +17,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "db:push": "prisma db push",
-    "db:test-setup": "DATABASE_URL=postgresql://holger@localhost:5432/hadrontool_slack_test prisma db push"
+    "db:test-setup": "DATABASE_URL=postgresql://holger@localhost:5432/amatool_slack_test prisma db push"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.8.0",
