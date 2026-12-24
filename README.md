@@ -67,7 +67,7 @@ curl -sS -X POST http://amatool-slack:8080/ops/send-message \
 ### Events (tool → core)
 
 One Socket Mode client per active connection turns envelopes into
-normalized events — `slack.command` (the `/hadron` slash command),
+normalized events — `slack.command` (the `/amalit` slash command),
 `slack.interaction` (a clicked choice), `slack.message.received` (the
 bridge inbound; bot messages included, carrying `from.botId`, so core's
 loop filter is deliberate), and `slack.gap` (emitted on every (re)connect;

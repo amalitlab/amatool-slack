@@ -16,14 +16,14 @@ import { config } from '../config.js';
 import { logError, logInfo } from '../logger.js';
 import type { SlackMessage } from '../ops/index.js';
 
-/** A slash command (`/hadron …`). Not threaded — Slack slash commands carry no thread_ts. */
+/** A slash command (`/amalit …`). Not threaded — Slack slash commands carry no thread_ts. */
 export interface SlackCommandEvent {
   event: 'slack.command';
   connectionId: string;
   teamId: string;
   channelId: string;
   slackUserId: string;
-  /** The slash command itself, e.g. "/hadron". */
+  /** The slash command itself, e.g. "/amalit". */
   command: string;
   /** Everything after the command, verbatim. */
   text: string;

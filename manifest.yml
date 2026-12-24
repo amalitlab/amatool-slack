@@ -1,4 +1,4 @@
-# Slack app manifest for the Hadron app (spec 043 decision 1: ONE Slack app,
+# Slack app manifest for the Amalit app (spec 043 decision 1: ONE Slack app,
 # N workspace installs — a connection is one install of this app).
 #
 # Create the app at https://api.slack.com/apps → "From a manifest", paste
@@ -7,18 +7,18 @@
 #      connections:write scope (the xapp-… Socket Mode credential).
 #   2. Install to the workspace → copy the Bot User OAuth Token (xoxb-…).
 #   3. Register both with the tool: POST /connections {botToken, appToken}
-#      (via core's createSlackConnection / `hadron slack connect`).
+#      (via core's createSlackConnection / `amalit slack connect`).
 display_information:
-  name: Hadron
-  description: Search Hadron memory and run Hadron tasks from Slack.
+  name: Amalit
+  description: Search Amalit memory and run Amalit tasks from Slack.
   background_color: "#1a1d29"
 features:
   bot_user:
-    display_name: Hadron
+    display_name: Amalit
     always_online: true
   slash_commands:
-    - command: /hadron
-      description: Search Hadron or run a task
+    - command: /amalit
+      description: Search Amalit or run a task
       usage_hint: "find <query> | task <query> | link <token> | help"
       should_escape: false
 oauth_config:
